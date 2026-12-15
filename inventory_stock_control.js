@@ -77,7 +77,7 @@ class Movement{
   }
   
   #idIsNotDuplicate(seenIds) {
-    if (seenIds.has(this.id)) {
+    if (seenIds.has(this.id.trim())) {
       const message = `Duplicate movement ID: ${this.id}.`;
       raiseInvalidMovementError(message, this.id);
     } else {
@@ -108,18 +108,19 @@ class Movement{
       this.#hasValidProductID(),
       this.#hasValidType(),
       this.#hasValidQuantity(),
-      this.#idIsNotDuplicate(seenIds)
     ];
     if (checks.every(Boolean)) {
       const product = this.#productMatch(products);
-      if (this.type === 'RECEIVE') {
-        product.initialStock += this.quantity;
-      } else { 
-        this.#processIssue(product);
-      };
-      seenIds.add(this.id);
-      return new AcceptedMovement(this.id.trim(), this.productId.trim(), this.type, this.quantity)
-    };
+      if (this.#idIsNotDuplicate(seenIds)) {
+        if (this.type === 'RECEIVE') {
+          product.initialStock += this.quantity;
+        } else { 
+          this.#processIssue(product);
+        };
+        seenIds.add(this.id.trim());
+        return new AcceptedMovement(this.id.trim(), this.productId.trim(), this.type, this.quantity)
+        };
+    }
   }
 }
 
