@@ -10,7 +10,7 @@ class RejectedMovement{
     this.reason = reason;
   }
   movementReport(){
-    return `Record ${this.recordNumber} | ID: ${this.id} | Reason: ${
+    return `Record ${this.recordNumber} | ID: ${this.movementId} | Reason: ${
         this.reason
       }`;
   }
@@ -280,7 +280,7 @@ function computeReportData(acceptedMovements, rejectedMovements, products) {
   const productsTracked = products.length;
   const acceptedMovementsNumber = acceptedMovements.length;
   const rejectedMovementsNumber = rejectedMovements.length;
-  const movementsReceived =  acceptedMovementsNumber + rejectedMovementsNumber;
+  const movementOperations =  acceptedMovementsNumber + rejectedMovementsNumber;
   let totalStockReceived = 0; 
   let totalStockIssued = 0;
   acceptedMovements.forEach(movement => {
@@ -307,7 +307,7 @@ function computeReportData(acceptedMovements, rejectedMovements, products) {
   return {
     products, rejectedMovements,
     metrics: {
-      productsTracked, movementsReceived, acceptedMovementsNumber, 
+      productsTracked, movementOperations, acceptedMovementsNumber, 
       rejectedMovementsNumber, totalStockReceived, totalStockIssued, 
       totalInventoryValue, outOfStock, lowStock
     }
@@ -332,7 +332,7 @@ function formReport(reportData) {
   report.push('INVENTORY REPORT');
   report.push('');
   report.push(`Products tracked: ${metrics.productsTracked}`);
-  report.push(`Movements received: ${metrics.movementsReceived}`);
+  report.push(`Movements received: ${metrics.movementOperations}`);
   report.push(`Accepted movements: ${metrics.acceptedMovementsNumber}`);
   report.push(`Rejected movements: ${metrics.rejectedMovementsNumber}`);
   report.push('');
